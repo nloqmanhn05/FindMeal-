@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sign In — MakanPintar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-shell auth-mode">
+        <section class="view auth-view active" aria-label="Sign In">
+            <!-- App Shell Top Header -->
+            <header class="top-header top-header--auth">
+                <span class="header-spacer" aria-hidden="true"></span>
+                <span class="header-title">Sign In</span>
+                <span class="header-spacer" aria-hidden="true"></span>
+            </header>
+
+            <!-- Main Adaptive Content -->
+            <main class="view-main auth-main">
+                <div class="auth-content">
+                    <!-- Brand Emblem & Wordmark -->
+                    <div class="auth-brand">
+                        <div class="auth-logo-circle">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <path
+                                    d="M16 4C11.5 4 8.5 7.5 8.5 11.5C8.5 13.5 9.8 15.2 11.5 16C12.2 12.8 14.5 10 18.5 8.5C16.2 11.2 15 13.8 14.8 16.5H23.5C23.5 10.5 20.5 4 16 4Z"
+                                    fill="currentColor" opacity="0.9"></path>
+                                <path d="M5 17.5C5 23.299 9.925 28 16 28C22.075 28 27 23.299 27 17.5H5Z"
+                                    fill="currentColor"></path>
+                            </svg>
+                        </div>
+                        <span class="auth-brand-name">MakanPintar</span>
+                    </div>
+
+                    <div class="auth-head-center">
+                        <h1 class="auth-title">Welcome back</h1>
+                        <p class="auth-subtitle">Sign in to access your campus meal pass &amp; smart swaps.</p>
+                    </div>
+
+                    <!-- Sign-In Card -->
+                    <div class="auth-card">
+                        <form class="auth-form" id="signin-form" action="index.html" method="post">
+                            <div class="auth-error" id="signin-error" role="alert" aria-live="polite"></div>
+
+                            <div class="field">
+                                <label for="signin-role">Role</label>
+                                <div class="input-pill">
+                                    <span class="material-symbols-outlined lead-icon">badge</span>
+                                    <select id="signin-role" name="role">
+                                        <option value="Student" selected>Student</option>
+                                        <option value="Vendor">Vendor</option>
+                                        <option value="Admin">Admin</option>
+                                    </select>
+                                    <span class="material-symbols-outlined"
+                                        style="color:var(--outline);pointer-events:none;">expand_more</span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="signin-email">University Email</label>
+                                <div class="input-pill">
+                                    <span class="material-symbols-outlined lead-icon">school</span>
+                                    <input type="email" id="signin-email" name="email" autocomplete="username"
+                                        spellcheck="false" enterkeyhint="next" placeholder="student@university.edu.my"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="signin-password">Password</label>
+                                <div class="input-pill">
+                                    <span class="material-symbols-outlined lead-icon">lock</span>
+                                    <input type="password" id="signin-password" name="password"
+                                        autocomplete="current-password" enterkeyhint="done"
+                                        placeholder="Enter your password" required>
+                                    <button type="button" class="eye-btn" data-toggle-pass="signin-password"
+                                        aria-label="Toggle password visibility">
+                                        <span class="material-symbols-outlined">visibility_off</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="forgot-row">
+                                <button type="button" class="text-link-green" id="btn-forgot-password">Forgot
+                                    password?</button>
+                            </div>
+
+                            <button type="submit" class="auth-submit-btn" id="btn-signin-submit">
+                                <span id="signin-btn-text">Sign In</span>
+                                <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+                            </button>
+                        </form>
+
+                        <div class="auth-divider">
+                            <div class="auth-divider-line"></div>
+                            <span>or continue with</span>
+                            <div class="auth-divider-line"></div>
+                        </div>
+
+                        <button type="button" class="campus-id-btn" id="btn-campus-id">
+                            <span class="material-symbols-outlined">badge</span>
+                            <span>Continue with Campus ID</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="auth-footer">
+                    New to MakanPintar?
+                    <a class="text-link-green" href="signup.html" style="font-size:14px;margin-left:4px;">Sign up</a>
+                </div>
+            </main>
+        </section>
+
+        <!-- Toast -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

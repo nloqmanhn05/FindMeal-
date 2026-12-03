@@ -1,0 +1,217 @@
+/* ==========================================================================
+   MakanPintar — Shared Auth Shell & Form Controller (signin.html & signup.html)
+   Pure Vanilla JS
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const STORAGE_USERS = 'mp_users';
+  const STORAGE_SESSION = 'mp_user';
+
+  let toastTimer = null;
+
+  function showToast(message) {
+    const toastEl = document.getElementById('toast');
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  function loadUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_USERS) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function saveUsers(users) {
+    try {
+      localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function saveSession(user) {
+    try {
+      localStorage.setItem(STORAGE_SESSION, JSON.stringify(user));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function bindPasswordToggles() {
+    document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.togglePass);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (!input || !icon) return;
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        icon.textContent = showing ? 'visibility_off' : 'visibility';
+      });
+    });
+  }
+
+  function showError(errBox, message, field) {
+    errBox.textContent = message;
+    errBox.classList.add('visible');
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+
+  function clearErrors(errBox, fields) {
+    errBox.classList.remove('visible');
+    fields.forEach((f) => f && f.removeAttribute('aria-invalid'));
+  }
+
+  function initSignIn() {
+    const form = document.getElementById('signin-form');
+    if (!form) return;
+
+    const emailInput = document.getElementById('signin-email');
+    const passInput = document.getElementById('signin-password');
+    const roleSelect = document.getElementById('signin-role');
+    const errBox = document.getElementById('signin-error');
+    const submitBtn = document.getElementById('btn-signin-submit');
+    const btnText = document.getElementById('signin-btn-text');
+    const btnIcon = submitBtn.querySelector('.material-symbols-outlined');
+
+    [emailInput, passInput].forEach((el) => {
+      el.addEventListener('input', () => clearErrors(errBox, [emailInput, passInput]));
+    });
+
+    document.getElementById('btn-campus-id').addEventListener('click', () => {
+      clearErrors(errBox, [emailInput, passInput]);
+      emailInput.value = 'amir.hakim@student.um.edu.my';
+      passInput.value = 'campus123';
+      roleSelect.value = 'Student';
+      showToast('Campus ID filled — tap Sign In to continue');
+      emailInput.focus();
+    });
+
+    document.getElementById('btn-forgot-password').addEventListener('click', () => {
+      const email = emailInput.value.trim();
+      showToast(
+        email
+          ? 'Password reset link sent to ' + email
+          : 'Enter your university email first to reset password'
+      );
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors(errBox, [emailInput, passInput]);
+
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passInput.value;
+      const role = roleSelect.value;
+
+      const users = loadUsers();
+      const existing = users.find((u) => u.email === email);
+
+      if (existing && existing.password !== password) {
+        showError(errBox, 'Incorrect password for ' + email + '.', passInput);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      btnText.textContent = 'Signing in...';
+      if (btnIcon) btnIcon.textContent = 'hourglass_top';
+
+      setTimeout(() => {
+        const fallbackName = email
+          .split('@')[0]
+          .replace(/[._]/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase());
+
+        const sessionUser = existing
+          ? { name: existing.name, email: existing.email, role: existing.role }
+          : { name: fallbackName || 'Student', email, role };
+
+        saveSession(sessionUser);
+        btnText.textContent = 'Welcome back!';
+        if (btnIcon) btnIcon.textContent = 'check_circle';
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 350);
+      }, 500);
+    });
+  }
+
+  function initSignUp() {
+    const form = document.getElementById('signup-form');
+    if (!form) return;
+
+    const nameInput = document.getElementById('signup-name');
+    const emailInput = document.getElementById('signup-email');
+    const roleSelect = document.getElementById('signup-role');
+    const passInput = document.getElementById('signup-password');
+    const confirmInput = document.getElementById('signup-confirm');
+    const errBox = document.getElementById('signup-error');
+    const submitBtn = document.getElementById('btn-signup-submit');
+    const btnText = document.getElementById('signup-btn-text');
+
+    [nameInput, emailInput, passInput, confirmInput].forEach((el) => {
+      el.addEventListener('input', () =>
+        clearErrors(errBox, [nameInput, emailInput, passInput, confirmInput])
+      );
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors(errBox, [nameInput, emailInput, passInput, confirmInput]);
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+      const role = roleSelect.value;
+      const password = passInput.value;
+
+      if (!name || !email) {
+        showError(errBox, 'Please fill in your full name and university email.', nameInput);
+        return;
+      }
+
+      if (password !== confirmInput.value) {
+        showError(errBox, 'Passwords do not match. Please try again.', confirmInput);
+        return;
+      }
+
+      const users = loadUsers();
+      if (users.some((u) => u.email === email)) {
+        showError(
+          errBox,
+          'An account with this university email already exists. Please sign in.',
+          emailInput
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      btnText.textContent = 'Creating account...';
+
+      users.push({ name, email, role, password });
+
+      setTimeout(() => {
+        saveUsers(users);
+        saveSession({ name, email, role });
+        btnText.textContent = 'Welcome to MakanPintar!';
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 400);
+      }, 500);
+    });
+  }
+
+  bindPasswordToggles();
+  initSignIn();
+  initSignUp();
+})();
