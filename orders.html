@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Orders — MakanPintar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- ==================== VIEW: MY ORDERS LIST ==================== -->
+    <section class="view active" id="view-orders" aria-label="My Orders">
+      <header class="top-header">
+        <button type="button" class="circle-btn" data-nav="explore" aria-label="Back to Explore">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="header-title">My Orders</h1>
+        <button type="button" class="circle-btn eco-btn" id="btn-clear-collected" aria-label="Clear collected orders" title="Clear collected orders">
+          <span class="material-symbols-outlined">delete_sweep</span>
+        </button>
+      </header>
+
+      <main class="view-main">
+        <div class="orders-summary" id="orders-summary">
+          <div>
+            <div class="orders-summary-title" id="orders-summary-title">Active Meal Passes</div>
+            <div class="orders-summary-sub" id="orders-summary-sub">Show your pass token at the stall counter</div>
+          </div>
+          <div class="orders-summary-right">
+            <span class="orders-count-pill" id="orders-count-pill">0 active</span>
+            <button type="button" class="orders-summary-close" id="btn-close-orders-summary" aria-label="Hide summary">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="orders-list" id="orders-list"></div>
+      </main>
+    </section>
+
+    <!-- ==================== SHARED BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Primary navigation">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-tab" data-nav="explore">
+          <span class="material-symbols-outlined">restaurant</span>
+          <span>Explore</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="swap">
+          <span class="material-symbols-outlined">swap_horiz</span>
+          <span>Swap</span>
+        </button>
+        <button type="button" class="nav-tab active" data-nav="orders">
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span>My Order</span>
+          <span class="nav-badge" id="nav-order-badge">1</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

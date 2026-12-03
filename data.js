@@ -35,33 +35,246 @@ window.MAKAN_DATA = {
     }
   ],
 
-  swapComparisons: [
+  swapCatalog: [
     {
-      usualName: 'Nasi Bujang',
-      usualPrice: 'RM4.00',
-      usualNote: 'Egg & sauce',
-      swapName: 'Balanced Plate',
-      swapPrice: 'RM4.00',
-      swapNote: '+ Greens & Fiber',
-      targetMealId: 'rice-egg-greens'
+      id: 'ice',
+      label: 'Ice',
+      itemName: 'Ice (Ais Kosong)',
+      keywords: ['ice', 'ais', 'ais kosong', 'water'],
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDcxM5NzGtIRnwxrLTpZu-JAf4XAEN1GvovYou7TJMJUgVmo_IS7fOFUZRVTBtRGE40QH6moc68kWgG3iaOAblPEdOj4BAzKvlg_4zpZtfYlbz3sXRKZXRQBM1_Vgip0ww8IXJz0FtRgVMbGyIMCx5Mb0kmF_k93ne2_OsEMsgTsphzFvRKHPr7Wrx1V2FqzyMsOogMtX19OCUyZAGJw89eHSNyonfgLB7HQgJ0n07C',
+      offers: [
+        {
+          id: 'ice-kak-som',
+          stall: 'Shop A · Kak Som',
+          price: 0.20,
+          distanceM: 150,
+          walkTime: '2 min walk (150m)',
+          fromLandmark: 'From Main Hall',
+          location: 'Cafe Lestari · Stall 02',
+          prepTime: 'Ready now',
+          servingText: '1 cup (Clean Tube Ice)',
+          directions: 'Walk straight past the central fountain into Cafe Lestari; Stall 02 is on the left.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'ice-k12',
+          stall: 'Shop C · Kolej 12 Bistro',
+          price: 0.20,
+          distanceM: 290,
+          walkTime: '4 min walk (290m)',
+          fromLandmark: 'From Bus Stop',
+          location: 'Kolej 12 Bistro · Ground Floor',
+          prepTime: 'Ready now',
+          servingText: '1 cup (Clean Tube Ice)',
+          directions: 'Enter Kolej 12 lobby and turn left toward the drink counter.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'ice-k8',
+          stall: 'Shop B · Kolej 8 Corner',
+          price: 0.50,
+          distanceM: 380,
+          walkTime: '5 min walk (380m)',
+          fromLandmark: 'From Library',
+          location: 'Kolej 8 Food Court · Stall 01',
+          prepTime: 'Ready now',
+          servingText: '1 cup (Clean Tube Ice)',
+          directions: 'Follow the shaded path beside the sports court to Kolej 8 entrance.',
+          verifiedDate: 'Today'
+        }
+      ]
     },
     {
-      usualName: 'Maggi Goreng',
-      usualPrice: 'RM4.50',
-      usualNote: 'High sodium',
-      swapName: 'Tofu & Veg Rice',
-      swapPrice: 'RM4.00',
-      swapNote: 'Save RM0.50 + Protein',
-      targetMealId: 'tofu-veg-rice'
+      id: 'nasi-ayam',
+      label: 'Nasi Ayam',
+      itemName: 'Nasi Campur Ayam',
+      keywords: ['nasi', 'ayam', 'chicken', 'rice', 'nasi campur'],
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHatVycH7I38HdF62QWUgRcCtXO5XngUCze3JD2SIfsZ0DEmbkxFdez0sn5EVBLYAtfSsnOXJUHIxJML8K_nPEJmSKMokpNGl4P58jQhBWu07a5PzvQMBHFEE_KQDfTuXujjo24kqDPhoTPoJRN41v3bIsZZ7QMFfLQ4WGP_d47eXMcFbeOkk7RkTEHV1VUaxZssOu2CBvJVfEmD0cyzNRFSRxa3M5SqVQxSiWXnQv',
+      offers: [
+        {
+          id: 'nasi-dapur',
+          stall: 'Dapur Mak Cik',
+          price: 4.00,
+          distanceM: 320,
+          walkTime: '4 min walk (320m)',
+          fromLandmark: 'From Library',
+          location: 'Kolej Dahlia · Ground floor · Stall 04',
+          prepTime: 'Fresh 3-5m',
+          servingText: '1 serving (Ayam Kunyit + Greens)',
+          directions: 'Enter via West Gate walkway, turn right past student lounge to Stall 04.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'nasi-kak-som',
+          stall: 'Kak Som',
+          price: 4.50,
+          distanceM: 150,
+          walkTime: '2 min walk (150m)',
+          fromLandmark: 'From Main Hall',
+          location: 'Cafe Lestari · Stall 02',
+          prepTime: 'Fresh 3-5m',
+          servingText: '1 serving (Ayam Kunyit + Bayam)',
+          directions: 'Walk straight past the central fountain into Cafe Lestari; Stall 02 is on the left.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'nasi-k8',
+          stall: 'Kolej 8 Corner',
+          price: 5.00,
+          distanceM: 380,
+          walkTime: '5 min walk (380m)',
+          fromLandmark: 'From Library',
+          location: 'Kolej 8 Food Court · Stall 01',
+          prepTime: 'Fresh 3-5m',
+          servingText: '1 set (Steamed Rice + Half Ayam)',
+          directions: 'Follow the shaded path beside the sports court to Kolej 8 entrance.',
+          verifiedDate: 'Today'
+        }
+      ]
     },
     {
-      usualName: 'Fried Nuggets',
-      usualPrice: 'RM4.00',
-      usualNote: 'Low satiety',
-      swapName: 'Tempeh Curry Rice',
-      swapPrice: 'RM4.00',
-      swapNote: '+ Plant Protein',
-      targetMealId: 'tempeh-curry-rice'
+      id: 'roti-canai',
+      label: 'Roti Canai',
+      itemName: 'Roti Canai Telur',
+      keywords: ['roti', 'roti canai', 'telur', 'dhal', 'bread'],
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHatVycH7I38HdF62QWUgRcCtXO5XngUCze3JD2SIfsZ0DEmbkxFdez0sn5EVBLYAtfSsnOXJUHIxJML8K_nPEJmSKMokpNGl4P58jQhBWu07a5PzvQMBHFEE_KQDfTuXujjo24kqDPhoTPoJRN41v3bIsZZ7QMFfLQ4WGP_d47eXMcFbeOkk7RkTEHV1VUaxZssOu2CBvJVfEmD0cyzNRFSRxa3M5SqVQxSiWXnQv',
+      offers: [
+        {
+          id: 'roti-pak-din',
+          stall: 'Warung Pak Din',
+          price: 2.50,
+          distanceM: 210,
+          walkTime: '3 min walk (210m)',
+          fromLandmark: 'From Library',
+          location: 'Cafe Lestari · Stall 07',
+          prepTime: 'Fresh 2-4m',
+          servingText: '1 piece (Roti Telur + Dhal)',
+          directions: 'Head down the covered walkway from Main Library towards the north wing.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'roti-k12',
+          stall: 'Kolej 12 Bistro',
+          price: 2.80,
+          distanceM: 290,
+          walkTime: '4 min walk (290m)',
+          fromLandmark: 'From Bus Stop',
+          location: 'Kolej 12 Bistro · Ground Floor',
+          prepTime: 'Fresh 2-4m',
+          servingText: '1 piece (Roti Telur + Warm Dhal)',
+          directions: 'Enter Kolej 12 lobby and turn left toward the open-air bistro griddle.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'roti-dahlia',
+          stall: 'Dahlia Mamak Corner',
+          price: 3.20,
+          distanceM: 340,
+          walkTime: '4 min walk (340m)',
+          fromLandmark: 'From Library',
+          location: 'Kolej Dahlia · Stall 02',
+          prepTime: 'Fresh 3-5m',
+          servingText: '1 piece (Roti Telur + Sambal & Dhal)',
+          directions: 'Enter via West Gate walkway and stop at the first counter on the left.',
+          verifiedDate: 'Today'
+        }
+      ]
+    },
+    {
+      id: 'teh-o-ais',
+      label: 'Teh O Ais',
+      itemName: 'Teh O Ais',
+      keywords: ['teh', 'teh o', 'tea', 'drink', 'ais', 'ice'],
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDv85n1Hycug-IrPsgTwq0t-znvOdaY2oN9EdncosFeBxHSvI8Cxo30uEBAMHIO2zADAI1pFejzIjcqkMAY2dK0ge1zilLtP1qBXmCtxDyYez7ShSTMDfZVetzvS5BLblZ2cQgz9nrJfazEKOQxGwFYAXrFpc5ZbRX4o9kph97k1krTfMX2ePCEXYIO1ZvlmnVsR4eZzSLXtXCf8gqt_VUXrEuA6C5irVSsMJ1GWpQJ',
+      offers: [
+        {
+          id: 'teh-kak-som',
+          stall: 'Kak Som',
+          price: 1.00,
+          distanceM: 150,
+          walkTime: '2 min walk (150m)',
+          fromLandmark: 'From Main Hall',
+          location: 'Cafe Lestari · Stall 02',
+          prepTime: 'Ready 1-2m',
+          servingText: '1 cup (Iced Tea Less Sugar)',
+          directions: 'Walk straight past the central fountain into Cafe Lestari; Stall 02 is on the left.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'teh-sayur',
+          stall: 'Sayur Corner',
+          price: 1.00,
+          distanceM: 330,
+          walkTime: '4 min walk (330m)',
+          fromLandmark: 'From Library',
+          location: 'Kolej Dahlia · Stall 06',
+          prepTime: 'Ready 1-2m',
+          servingText: '1 cup (Iced Tea)',
+          directions: 'Enter via West Gate walkway, continue past Stall 04 to Sayur Corner.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'teh-k12',
+          stall: 'Kolej 12 Bistro',
+          price: 1.50,
+          distanceM: 290,
+          walkTime: '4 min walk (290m)',
+          fromLandmark: 'From Bus Stop',
+          location: 'Kolej 12 Bistro · Ground Floor',
+          prepTime: 'Ready 1-2m',
+          servingText: '1 tall cup (Teh O Ais)',
+          directions: 'Enter Kolej 12 lobby and turn left toward the drink counter.',
+          verifiedDate: 'Today'
+        }
+      ]
+    },
+    {
+      id: 'sup-bihun',
+      label: 'Sup Bihun',
+      itemName: 'Sup Bihun Telur',
+      keywords: ['sup', 'bihun', 'soup', 'noodle', 'telur', 'chicken'],
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDcxM5NzGtIRnwxrLTpZu-JAf4XAEN1GvovYou7TJMJUgVmo_IS7fOFUZRVTBtRGE40QH6moc68kWgG3iaOAblPEdOj4BAzKvlg_4zpZtfYlbz3sXRKZXRQBM1_Vgip0ww8IXJz0FtRgVMbGyIMCx5Mb0kmF_k93ne2_OsEMsgTsphzFvRKHPr7Wrx1V2FqzyMsOogMtX19OCUyZAGJw89eHSNyonfgLB7HQgJ0n07C',
+      offers: [
+        {
+          id: 'sup-pak-din',
+          stall: 'Warung Pak Din',
+          price: 3.50,
+          distanceM: 210,
+          walkTime: '3 min walk (210m)',
+          fromLandmark: 'From Library',
+          location: 'Cafe Lestari · Stall 07',
+          prepTime: 'Fresh 4-6m',
+          servingText: '1 bowl (Bihun Soup + Egg + Sawi)',
+          directions: 'Head down the covered walkway from Main Library towards the north wing.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'sup-bonda',
+          stall: 'Sup Bonda',
+          price: 4.00,
+          distanceM: 390,
+          walkTime: '5 min walk (390m)',
+          fromLandmark: 'From Library',
+          location: 'Kolej 8 Food Court · Stall 03',
+          prepTime: 'Fresh 4-5m',
+          servingText: '1 bowl (Clear Chicken Broth + Greens)',
+          directions: 'Enter Kolej 8 Food Court and head to the third counter on the right.',
+          verifiedDate: 'Today'
+        },
+        {
+          id: 'sup-selera',
+          stall: 'Warung Selera',
+          price: 4.20,
+          distanceM: 200,
+          walkTime: '3 min walk (200m)',
+          fromLandmark: 'From Main Hall',
+          location: 'Cafe Lestari · Stall 05',
+          prepTime: 'Fresh 4-5m',
+          servingText: '1 bowl (Bihun Soup + Chicken)',
+          directions: 'Inside Cafe Lestari, walk to the middle island facing the courtyard.',
+          verifiedDate: 'Today'
+        }
+      ]
     }
   ],
 

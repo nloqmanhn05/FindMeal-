@@ -54,20 +54,6 @@
           </button>
         </div>
 
-        <!-- Active Order Pass Mini Banner -->
-        <div class="active-pass-banner" id="active-pass-banner" role="button" tabindex="0">
-          <div class="active-pass-left">
-            <div class="active-pass-icon">
-              <span class="material-symbols-outlined" style="font-size:18px;">receipt_long</span>
-            </div>
-            <div class="active-pass-info">
-              <div class="active-pass-title" id="active-pass-title">Active Pass #MP-204</div>
-              <div class="active-pass-sub" id="active-pass-sub">Rice, Egg &amp; Greens · Dapur Mak Cik</div>
-            </div>
-          </div>
-          <span class="material-symbols-outlined" style="color:var(--brand);font-size:20px;">chevron_right</span>
-        </div>
-
         <!-- Promo Carousel Card -->
         <div class="promo-card" id="promo-card">
           <div class="promo-copy">
@@ -113,198 +99,6 @@
       </main>
     </section>
 
-    <!-- ==================== VIEW 2: SMART SWAP ALTERNATIVE ==================== -->
-    <section class="view" id="view-swap" aria-label="Smart Swap Alternative">
-      <header class="top-header">
-        <button type="button" class="circle-btn" data-nav="explore" aria-label="Back to Explore">
-          <span class="material-symbols-outlined">arrow_back</span>
-        </button>
-        <h1 class="header-title">Your smart swaps</h1>
-        <button type="button" class="circle-btn eco-btn" id="btn-swap-eco" aria-label="Nutrition tip">
-          <span class="material-symbols-outlined">eco</span>
-        </button>
-      </header>
-
-      <main class="view-main">
-        <!-- Interactive Smart Swap Filter Card -->
-        <div class="swap-compare-card">
-          <div class="swap-filter-grid">
-            <label class="swap-field" for="swap-food-input">
-              <span class="swap-field-label">Food name</span>
-              <div class="swap-input-wrap">
-                <span class="material-symbols-outlined">restaurant</span>
-                <input
-                  type="text"
-                  id="swap-food-input"
-                  placeholder="e.g. Rice, chicken, tofu"
-                  autocomplete="off"
-                >
-              </div>
-            </label>
-
-            <label class="swap-field swap-field--budget" for="swap-budget-input">
-              <span class="swap-field-label">Max budget</span>
-              <div class="swap-input-wrap">
-                <span class="swap-rm-prefix">RM</span>
-                <input
-                  type="number"
-                  id="swap-budget-input"
-                  placeholder="4.00"
-                  min="0"
-                  step="0.50"
-                  inputmode="decimal"
-                >
-              </div>
-            </label>
-          </div>
-
-          <div class="swap-filter-footer">
-            <p class="swap-hint" id="swap-filter-status">
-              Type food name, budget, or both for sharper picks
-            </p>
-            <button type="button" class="swap-clear-btn" id="btn-swap-clear">Clear</button>
-          </div>
-        </div>
-
-        <div class="swap-subhead">
-          <h3>Same price, healthier</h3>
-          <p>Add vegetables without adding to the price.</p>
-        </div>
-
-        <div class="meal-grid" id="swap-meal-grid"></div>
-      </main>
-    </section>
-
-    <!-- ==================== VIEW 3: ORDER CARD ==================== -->
-    <section class="view" id="view-order" aria-label="Order Card">
-      <header class="top-header">
-        <button type="button" class="circle-btn" id="btn-order-back" aria-label="Go back">
-          <span class="material-symbols-outlined">arrow_back</span>
-        </button>
-        <h1 class="header-title">Order Card</h1>
-        <button type="button" class="circle-btn eco-btn" id="btn-order-eco" aria-label="Subsidized rate info">
-          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">eco</span>
-        </button>
-      </header>
-
-      <main class="view-main">
-        <div class="order-pass-card">
-          <div class="order-pass-strip"></div>
-
-          <div class="order-hero">
-            <img id="order-img" alt="Selected meal" src="">
-            <div class="order-hero-overlay"></div>
-            <div class="order-fav-badge">
-              <span class="material-symbols-outlined">star</span>
-              <span id="order-fav-text">Student Budget Favorite</span>
-            </div>
-            <div class="order-time-badge">
-              <span class="material-symbols-outlined">timer</span>
-              <span id="order-prep-time">Fresh 3-5m</span>
-            </div>
-          </div>
-
-          <div class="order-body">
-            <div class="order-stall-head">
-              <span class="order-stall-name" id="order-stall">DAPUR MAK CIK</span>
-              <h2 class="order-dish-name" id="order-dish">Rice, Egg &amp; Greens</h2>
-              <div class="ready-pill">
-                <span class="ready-dot"></span>
-                Ready
-              </div>
-            </div>
-
-            <!-- Serving & Quantity Stepper -->
-            <div class="serving-row">
-              <div>
-                <div class="serving-title" id="order-serving">1 serving (Nasi Bujang + Greens)</div>
-                <div class="serving-sub">
-                  <span class="material-symbols-outlined">verified</span>
-                  Subsidized student rate
-                </div>
-              </div>
-              <div class="stepper">
-                <button type="button" class="stepper-btn minus" id="btn-qty-minus"
-                  aria-label="Decrease quantity">-</button>
-                <span class="stepper-qty" id="qty-display">1</span>
-                <button type="button" class="stepper-btn plus" id="btn-qty-plus"
-                  aria-label="Increase quantity">+</button>
-              </div>
-            </div>
-
-            <!-- Customize Order Chips -->
-            <div class="addons-section">
-              <span class="addons-label">Customize Order</span>
-              <div class="addon-chips" id="addon-chips"></div>
-            </div>
-
-            <!-- Ticket Cutout Divider -->
-            <div class="ticket-divider" aria-hidden="true">
-              <div class="ticket-notch left"></div>
-              <div class="ticket-dash"></div>
-              <div class="ticket-notch right"></div>
-            </div>
-
-            <!-- Price & Verification -->
-            <div class="price-row">
-              <div>
-                <span class="price-label">Total Payable</span>
-                <span class="price-value" id="price-display">RM4.00</span>
-              </div>
-              <div class="verify-col">
-                <span class="verify-badge">
-                  <span class="material-symbols-outlined">check_circle</span>
-                  Verified today
-                </span>
-                <span class="verify-note">Pay at stall counter</span>
-              </div>
-            </div>
-
-            <!-- Expandable Walking Route Box -->
-            <div class="route-box" id="route-toggle" role="button" tabindex="0" aria-expanded="false">
-              <div class="route-top">
-                <div class="route-pin">
-                  <span class="material-symbols-outlined" style="font-size:18px;">location_on</span>
-                </div>
-                <div class="route-info">
-                  <div class="route-stall-loc" id="order-location">Kolej Dahlia · Ground floor · Stall 04</div>
-                  <div class="route-walk">
-                    <span class="walk-green">
-                      <span class="material-symbols-outlined">directions_walk</span>
-                      <span id="order-walk">4 min walk (320m)</span>
-                    </span>
-                    <span>·</span>
-                    <span id="order-landmark">From Library</span>
-                  </div>
-                </div>
-                <span class="route-pill">Directions</span>
-                <span class="material-symbols-outlined route-chevron">expand_more</span>
-              </div>
-              <div class="route-details">
-                <div class="route-status">
-                  <span class="ready-dot"></span>
-                  Stall Open · Cooked fresh in 3-5 mins
-                </div>
-                <p class="route-hint" id="order-directions">
-                  Enter via West Gate walkway, turn right past student lounge to Stall 04.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="order-disclaimer">
-          <span class="material-symbols-outlined">info</span>
-          <span>Show this pass to cashier. Cash or QR pay at the stall.</span>
-        </div>
-
-        <button type="button" class="primary-cta" id="btn-submit-order">
-          <span id="btn-order-text">Make an Order - RM4.00</span>
-          <span class="material-symbols-outlined" id="btn-order-icon">arrow_forward</span>
-        </button>
-      </main>
-    </section>
-
     <!-- ==================== SHARED BOTTOM NAVIGATION ==================== -->
     <nav class="bottom-nav" id="bottom-nav" aria-label="Primary navigation">
       <div class="bottom-nav-inner">
@@ -316,56 +110,13 @@
           <span class="material-symbols-outlined">swap_horiz</span>
           <span>Swap</span>
         </button>
-        <button type="button" class="nav-tab" data-nav="order">
+        <button type="button" class="nav-tab" data-nav="orders">
           <span class="material-symbols-outlined">receipt_long</span>
           <span>My Order</span>
           <span class="nav-badge" id="nav-order-badge">1</span>
         </button>
       </div>
     </nav>
-
-    <!-- ==================== MODAL: ORDER CONFIRMED PASS ==================== -->
-    <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-order-title">
-      <div class="modal-sheet">
-        <div class="sheet-handle"></div>
-        <div class="success-icon-circle">
-          <span class="material-symbols-outlined">check_circle</span>
-        </div>
-        <span class="modal-kicker">ORDER PASS CREATED</span>
-        <h3 class="modal-title" id="modal-order-title">Order Confirmed!</h3>
-        <p class="modal-desc" id="modal-order-desc">
-          Show pass <strong>#MP-204</strong> at Dapur Mak Cik counter to collect and pay.
-        </p>
-
-        <div class="barcode-card">
-          <div class="barcode-bars" aria-hidden="true">
-            <span style="width:4px;"></span>
-            <span style="width:8px;"></span>
-            <span style="width:2px;"></span>
-            <span style="width:6px;"></span>
-            <span style="width:10px;"></span>
-            <span style="width:2px;"></span>
-            <span style="width:7px;"></span>
-            <span style="width:4px;"></span>
-            <span style="width:11px;"></span>
-            <span style="width:3px;"></span>
-            <span style="width:6px;"></span>
-            <span style="width:8px;"></span>
-            <span style="width:3px;"></span>
-            <span style="width:5px;"></span>
-          </div>
-          <div class="barcode-meta">
-            <span>Token: <strong id="modal-token">#MP-204</strong></span>
-            <span id="modal-summary" style="color:var(--outline);">1x · RM4.00</span>
-          </div>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="modal-btn-primary" id="btn-modal-keep">View Active Order Pass</button>
-          <button type="button" class="modal-btn-secondary" id="btn-modal-explore">Back to Explore</button>
-        </div>
-      </div>
-    </div>
 
     <!-- ==================== MODAL: LOCATION / PROFILE SHEET ==================== -->
     <div class="modal-backdrop" id="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
