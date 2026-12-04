@@ -132,6 +132,16 @@
     document.getElementById('orders-summary')?.classList.add('hidden');
   });
 
-  renderOrdersList();
-  App.register('orders', renderOrdersList);
+  function showOrdersWithSkeleton() {
+    window.MakanSkeleton?.show('view-orders');
+    renderOrdersList();
+    window.MakanSkeleton?.reveal(
+      'view-orders',
+      document.querySelector('#orders-list .order-list-thumb'),
+      240
+    );
+  }
+
+  showOrdersWithSkeleton();
+  App.register('orders', showOrdersWithSkeleton);
 })();

@@ -10,9 +10,10 @@
 
   const PAGE_MAP = {
     explore: 'index.html',
-    swap: 'swap.html',
-    order: 'order.html',
-    orders: 'orders.html',
+    swap: 'index.html#swap',
+    order: 'index.html#order',
+    orders: 'index.html#orders',
+    profile: 'index.html#profile',
     signin: 'signin.html',
     signup: 'signup.html'
   };
@@ -99,6 +100,7 @@
     if (document.getElementById('view-swap')) return 'swap';
     if (document.getElementById('view-order')) return 'order';
     if (document.getElementById('view-orders')) return 'orders';
+    if (document.getElementById('view-profile')) return 'profile';
     return 'explore';
   }
 
@@ -197,7 +199,7 @@
   }
 
   function navigate(viewName) {
-    if (['explore', 'swap', 'orders'].includes(state.view) && viewName !== state.view) {
+    if (['explore', 'swap', 'orders', 'profile'].includes(state.view) && viewName !== state.view) {
       saveSession('mp_prev_view', state.view);
       state.previousView = state.view;
     }
@@ -306,6 +308,96 @@
 
   renderActivePassUI();
 
+  function applyHashView() {
+    const hashView = window.location.hash.replace('#', '').trim();
+    if (hashView && document.getElementById('view-' + hashView)) {
+      navigate(hashView);
+    }
+  }
+
+  window.addEventListener('hashchange', applyHashView);
+  setTimeout(applyHashView, 0);
+
+  function startExpressiveLoader(container) {
+    if (!container) return () => {};
+    const SAMPLES = 48;
+    const CX = 12;
+    const CY = 12;
+    const R = 9.5; // ~0.79 active shape ratio inside 24px viewBox
+
+    function sampleShape(radiusFn) {
+      const pts = [];
+      for (let i = 0; i < SAMPLES; i++) {
+        const theta = (i / SAMPLES) * Math.PI * 2;
+        const r = radiusFn(theta);
+        pts.push([CX + r * Math.cos(theta), CY + r * Math.sin(theta)]);
+      }
+      return pts;
+    }
+
+    const shapes = [
+      sampleShape(() => R),
+      sampleShape((t) => 8.2 + 1.7 * Math.cos(4 * t)),
+      sampleShape((t) => {
+        const c = Math.abs(Math.cos(t));
+        const s = Math.abs(Math.sin(t));
+        return 8.8 / Math.pow(Math.pow(c, 1.35) + Math.pow(s, 1.35), 1 / 1.35);
+      }),
+      sampleShape((t) => 8.1 + 1.8 * Math.cos(7 * t)),
+      sampleShape((t) => 8.6 + 1.1 * Math.cos(5 * t)),
+      sampleShape((t) => 8.2 + 1.6 * Math.cos(6 * t)),
+      sampleShape((t) => (10.2 * 6.8) / Math.hypot(6.8 * Math.cos(t), 10.2 * Math.sin(t)))
+    ];
+
+    function toPath(pts) {
+      return pts
+        .map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p[0].toFixed(2)} ${p[1].toFixed(2)}`)
+        .join(' ') + ' Z';
+    }
+
+    function springEase(t) {
+      return 1 - Math.exp(-6.5 * t) * Math.cos(7.5 * t);
+    }
+
+    container.innerHTML = `<span class="m3-expressive-loader" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="${toPath(shapes[0])}"></path></svg></span>`;
+    const pathEl = container.querySelector('path');
+
+    let fromIdx = 0;
+    let toIdx = 1;
+    let start = performance.now();
+    const MORPH_MS = 380;
+    let rafId = 0;
+    let stopped = false;
+
+    function tick(now) {
+      if (stopped || !pathEl) return;
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / MORPH_MS);
+      const k = springEase(t);
+
+      const a = shapes[fromIdx];
+      const b = shapes[toIdx];
+      const blended = a.map((pt, i) => [
+        pt[0] + (b[i][0] - pt[0]) * k,
+        pt[1] + (b[i][1] - pt[1]) * k
+      ]);
+      pathEl.setAttribute('d', toPath(blended));
+
+      if (t >= 1) {
+        fromIdx = toIdx;
+        toIdx = (toIdx + 1) % shapes.length;
+        start = now;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return function stop() {
+      stopped = true;
+      cancelAnimationFrame(rafId);
+    };
+  }
+
   window.MakanApp = {
     DATA,
     state,
@@ -326,6 +418,7 @@
     renderActivePassUI,
     openOrderModal,
     closeOrderModal,
-    closeSheetModal
+    closeSheetModal,
+    startExpressiveLoader
   };
 })();

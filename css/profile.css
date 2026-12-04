@@ -1,0 +1,153 @@
+/* ==========================================================================
+   MakanPintar — My Profile Page (No Container Stitch Design)
+   ========================================================================== */
+
+.profile-header-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 16px 24px;
+}
+
+.profile-initials-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--brand-light);
+  color: var(--secondary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 14px;
+  letter-spacing: -0.01em;
+}
+
+.profile-email {
+  font-size: 14px;
+  color: var(--text-variant);
+  margin-top: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.profile-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--brand-light);
+  color: var(--secondary-text);
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 4px;
+  min-width: 0;
+}
+
+.profile-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 2px;
+  border-bottom: 1px solid rgba(188, 203, 185, 0.45);
+  text-align: left;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row:active {
+  transform: scale(0.99);
+}
+
+.profile-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-row-left .material-symbols-outlined {
+  font-size: 22px;
+  color: var(--text-variant);
+  flex-shrink: 0;
+}
+
+.profile-row-label {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.profile-row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.profile-row-value {
+  font-size: 13.5px;
+  color: var(--text-variant);
+}
+
+.profile-chevron {
+  font-size: 20px;
+  color: var(--outline);
+}
+
+.profile-row--danger .profile-row-left .material-symbols-outlined,
+.profile-row--danger .profile-row-label {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* M3 Switch Toggle */
+.profile-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: #bccbb9;
+  padding: 2px;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.profile-switch[aria-checked="true"] {
+  background: var(--brand);
+}
+
+.profile-switch-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.profile-switch[aria-checked="true"] .profile-switch-knob {
+  transform: translateX(20px);
+}

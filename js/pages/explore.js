@@ -173,13 +173,16 @@
       localStorage.setItem('mp_location', state.location);
       const locLabel = document.getElementById('current-location-label');
       if (locLabel) locLabel.textContent = state.location;
+      App.refreshView('profile');
       closeSheetModal();
       showToast('Switched to ' + state.location);
     }
   });
 
   document.getElementById('btn-location-picker')?.addEventListener('click', openLocationSheet);
-  document.getElementById('btn-profile')?.addEventListener('click', openProfileSheet);
+  document.getElementById('btn-profile')?.addEventListener('click', () => {
+    navigate('profile');
+  });
   document.getElementById('btn-header-search')?.addEventListener('click', () => {
     document.getElementById('explore-search-input')?.focus();
   });
@@ -225,6 +228,11 @@
   updateProfileDot();
   renderPromo();
   renderExploreMeals();
+  window.MakanSkeleton?.reveal(
+    'view-explore',
+    document.querySelector('#explore-meal-grid img'),
+    240
+  );
   App.register('explore', () => {
     renderPromo();
     renderExploreMeals();

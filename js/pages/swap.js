@@ -8,7 +8,118 @@
   const App = window.MakanApp;
   if (!App || !document.getElementById('view-swap')) return;
 
-  const { DATA, state, saveSession, formatRM, escapeHtml, findSwapOfferMeal, showToast, openMealOrder } = App;
+  const {
+    DATA,
+    state,
+    saveSession,
+    formatRM,
+    escapeHtml,
+    findSwapOfferMeal,
+    showToast,
+    openMealOrder,
+    startExpressiveLoader
+  } = App;
+
+  let searchTimer = null;
+  let stopSearchLoader = null;
+
+  function cancelPendingSearch() {
+    if (searchTimer) {
+      clearTimeout(searchTimer);
+      searchTimer = null;
+    }
+    if (stopSearchLoader) {
+      stopSearchLoader();
+      stopSearchLoader = null;
+    }
+  }
+
+  function setSwapToolbarVisible(visible) {
+    const toolbar = document.getElementById('swap-toolbar');
+    if (toolbar) toolbar.hidden = !visible;
+    if (!visible) {
+      const drawer = document.getElementById('swap-filter-drawer');
+      const filterBtn = document.getElementById('btn-swap-filter');
+      if (drawer) drawer.hidden = true;
+      if (filterBtn) filterBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function hideSwapSuggestions() {
+    const box = document.getElementById('swap-suggestions');
+    if (box) {
+      box.hidden = true;
+      box.innerHTML = '';
+    }
+  }
+
+  function getSwapSuggestions(rawQuery) {
+    const q = String(rawQuery || '').trim().toLowerCase();
+    if (!q) return [];
+
+    const suggestions = [];
+    const seen = new Set();
+
+    DATA.swapCatalog.forEach((group) => {
+      const matches =
+        group.itemName.toLowerCase().includes(q) ||
+        group.label.toLowerCase().includes(q) ||
+        group.keywords.some((kw) => kw.includes(q) || q.includes(kw));
+      if (!matches) return;
+      const key = group.itemName.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      const minPrice = Math.min(...group.offers.map((o) => o.price));
+      const count = group.offers.length;
+      suggestions.push({
+        value: group.label,
+        title: group.itemName,
+        meta: `from ${formatRM(minPrice, true)} · ${count} ${count === 1 ? 'stall' : 'stalls'}`
+      });
+    });
+
+    DATA.meals.forEach((meal) => {
+      const matches =
+        meal.name.toLowerCase().includes(q) ||
+        meal.fullName.toLowerCase().includes(q) ||
+        meal.stall.toLowerCase().includes(q);
+      if (!matches) return;
+      const key = meal.name.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      suggestions.push({
+        value: meal.name,
+        title: meal.fullName,
+        meta: `${formatRM(meal.price, true)} · ${meal.stall}`
+      });
+    });
+
+    return suggestions.slice(0, 5);
+  }
+
+  function renderSwapSuggestions(rawQuery) {
+    const box = document.getElementById('swap-suggestions');
+    if (!box) return;
+    const items = getSwapSuggestions(rawQuery);
+    if (items.length === 0) {
+      hideSwapSuggestions();
+      return;
+    }
+
+    box.innerHTML = items
+      .map(
+        (item) => `
+          <button type="button" class="swap-suggestion-item" role="option" data-swap-suggestion="${escapeHtml(item.value)}">
+            <span class="swap-suggestion-main">
+              <span class="material-symbols-outlined">search</span>
+              <span class="swap-suggestion-title">${escapeHtml(item.title)}</span>
+            </span>
+            <span class="swap-suggestion-meta">${escapeHtml(item.meta)}</span>
+          </button>`
+      )
+      .join('');
+    box.hidden = false;
+  }
 
   function syncSwapToolbarUI() {
     const labels = {
@@ -29,6 +140,7 @@
   }
 
   function renderSwapMeals() {
+    cancelPendingSearch();
     const listEl = document.getElementById('swap-shop-list');
     if (!listEl) return;
 
@@ -44,6 +156,7 @@
     if (clearBtn) clearBtn.classList.toggle('visible', hasSearch);
 
     if (!hasSearch) {
+      setSwapToolbarVisible(false);
       if (savingsBanner) savingsBanner.classList.add('hidden');
       if (statusEl) statusEl.textContent = 'Type food name, budget, or both to compare shops';
       listEl.innerHTML = `
@@ -125,6 +238,7 @@
     });
 
     if (allOffers.length === 0) {
+      setSwapToolbarVisible(false);
       if (savingsBanner) savingsBanner.classList.add('hidden');
       if (statusEl) statusEl.textContent = 'No shops match your filter';
       listEl.innerHTML = `
@@ -141,6 +255,7 @@
       return;
     }
 
+    setSwapToolbarVisible(true);
     const minPrice = Math.min(...allOffers.map((o) => o.price));
     const maxPrice = Math.max(...allOffers.map((o) => o.price));
     const bestOverall = allOffers
@@ -193,10 +308,26 @@
     const budgetEl = document.getElementById('swap-budget-input');
     if (foodEl) foodEl.value = '';
     if (budgetEl) budgetEl.value = '';
+    hideSwapSuggestions();
     renderSwapMeals();
   }
 
   document.addEventListener('click', (e) => {
+    const suggestionBtn = e.target.closest('[data-swap-suggestion]');
+    if (suggestionBtn) {
+      const val = suggestionBtn.dataset.swapSuggestion || '';
+      const foodEl = document.getElementById('swap-food-input');
+      if (foodEl) foodEl.value = val;
+      state.swapFoodQuery = val;
+      hideSwapSuggestions();
+      triggerSwapSearch();
+      return;
+    }
+
+    if (!e.target.closest('.swap-compare-card')) {
+      hideSwapSuggestions();
+    }
+
     const swapOfferCard = e.target.closest('[data-open-swap-offer]');
     if (swapOfferCard) {
       const offerId = swapOfferCard.dataset.openSwapOffer;
@@ -218,18 +349,93 @@
     }
   });
 
+  function triggerSwapSearch() {
+    const listEl = document.getElementById('swap-shop-list');
+    if (!listEl) return;
+
+    cancelPendingSearch();
+    hideSwapSuggestions();
+    setSwapToolbarVisible(false);
+
+    const statusEl = document.getElementById('swap-filter-status');
+    const savingsBanner = document.getElementById('swap-savings-banner');
+    const clearBtn = document.getElementById('btn-swap-clear');
+    const hasBudget = state.swapMaxBudget !== null && !Number.isNaN(state.swapMaxBudget) && state.swapMaxBudget >= 0;
+    const hasSearch = Boolean(state.swapFoodQuery.trim()) || hasBudget;
+    if (clearBtn) clearBtn.classList.toggle('visible', hasSearch);
+    if (savingsBanner) savingsBanner.classList.add('hidden');
+    if (statusEl) statusEl.textContent = 'Searching campus stalls...';
+
+    listEl.innerHTML = `
+      <div class="swap-loading-wrap" role="status" aria-live="polite" aria-label="Searching meals">
+        <div class="swap-loading-pill" id="swap-loader-host"></div>
+      </div>
+    `;
+
+    const loaderHost = document.getElementById('swap-loader-host');
+    if (loaderHost && typeof startExpressiveLoader === 'function') {
+      stopSearchLoader = startExpressiveLoader(loaderHost);
+    }
+
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      renderSwapMeals();
+    }, 700);
+  }
+
   const swapFoodInput = document.getElementById('swap-food-input');
   const swapBudgetInput = document.getElementById('swap-budget-input');
 
+  function syncInputsToState() {
+    if (swapFoodInput) state.swapFoodQuery = swapFoodInput.value;
+    if (swapBudgetInput) {
+      const raw = swapBudgetInput.value.trim();
+      state.swapMaxBudget = raw === '' ? null : parseFloat(raw);
+    }
+  }
+
   swapFoodInput?.addEventListener('input', () => {
+    cancelPendingSearch();
     state.swapFoodQuery = swapFoodInput.value;
-    renderSwapMeals();
+    const q = state.swapFoodQuery.trim();
+    const hasBudget = state.swapMaxBudget !== null && !Number.isNaN(state.swapMaxBudget) && state.swapMaxBudget >= 0;
+    document.getElementById('btn-swap-clear')?.classList.toggle('visible', Boolean(q) || hasBudget);
+
+    if (q) {
+      setSwapToolbarVisible(false);
+      document.getElementById('swap-savings-banner')?.classList.add('hidden');
+      const statusEl = document.getElementById('swap-filter-status');
+      if (statusEl) statusEl.textContent = 'Pick a suggestion or press Enter to search';
+      renderSwapSuggestions(q);
+    } else {
+      hideSwapSuggestions();
+      renderSwapMeals();
+    }
   });
 
   swapBudgetInput?.addEventListener('input', () => {
     const raw = swapBudgetInput.value.trim();
     state.swapMaxBudget = raw === '' ? null : parseFloat(raw);
-    renderSwapMeals();
+    const hasBudget = state.swapMaxBudget !== null && !Number.isNaN(state.swapMaxBudget) && state.swapMaxBudget >= 0;
+    const hasSearch = Boolean(state.swapFoodQuery.trim()) || hasBudget;
+    document.getElementById('btn-swap-clear')?.classList.toggle('visible', hasSearch);
+    if (!hasSearch) {
+      hideSwapSuggestions();
+      renderSwapMeals();
+    }
+  });
+
+  [swapFoodInput, swapBudgetInput].forEach((inputEl) => {
+    inputEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideSwapSuggestions();
+        return;
+      }
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      syncInputsToState();
+      triggerSwapSearch();
+    });
   });
 
   document.getElementById('btn-swap-clear')?.addEventListener('click', resetSwapFilters);
