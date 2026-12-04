@@ -14,8 +14,9 @@
     order: 'index.html#order',
     orders: 'index.html#orders',
     profile: 'index.html#profile',
-    signin: 'signin.html',
-    signup: 'signup.html'
+    signin: 'index.html#signin',
+    signup: 'index.html#signup',
+    'reset-password': 'index.html#reset-password'
   };
 
   function loadJson(key, fallback) {
@@ -206,12 +207,14 @@
 
     const targetEl = document.getElementById('view-' + viewName);
     if (targetEl) {
+      const isAuthView = ['signin', 'signup', 'reset-password'].includes(viewName);
+      document.getElementById('app-shell')?.classList.toggle('auth-mode', isAuthView);
       state.view = viewName;
       document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
       targetEl.classList.add('active');
       const activeNavKey = viewName === 'order' ? 'orders' : viewName;
       document.querySelectorAll('.nav-tab').forEach((tab) => {
-        tab.classList.toggle('active', tab.dataset.nav === activeNavKey);
+        tab.classList.toggle('active', !isAuthView && tab.dataset.nav === activeNavKey);
       });
       refreshView(viewName);
       const mainEl = targetEl.querySelector('.view-main');

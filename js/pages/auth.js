@@ -6,12 +6,17 @@
 (function () {
   'use strict';
 
+  const App = window.MakanApp || null;
   const STORAGE_USERS = 'mp_users';
   const STORAGE_SESSION = 'mp_user';
 
   let toastTimer = null;
 
   function showToast(message) {
+    if (App && typeof App.showToast === 'function') {
+      App.showToast(message);
+      return;
+    }
     const toastEl = document.getElementById('toast');
     if (!toastEl) return;
     toastEl.textContent = message;
@@ -96,8 +101,19 @@
       emailInput.focus();
     });
 
+    document.getElementById('btn-signin-back')?.addEventListener('click', () => {
+      if (App) {
+        App.navigate(App.state.previousView || 'explore');
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+
     document.getElementById('btn-forgot-password')?.addEventListener('click', (e) => {
-      if (e.currentTarget.tagName === 'BUTTON') {
+      if (App) {
+        e.preventDefault();
+        App.navigate('reset-password');
+      } else if (e.currentTarget.tagName === 'BUTTON') {
         window.location.href = 'reset-password.html';
       }
     });
@@ -133,11 +149,22 @@
           : { name: fallbackName || 'Student', email, role };
 
         saveSession(sessionUser);
+        if (App) App.state.user = sessionUser;
         btnText.textContent = 'Welcome back!';
         if (btnIcon) btnIcon.textContent = 'check_circle';
 
         setTimeout(() => {
-          window.location.href = 'index.html';
+          if (App) {
+            form.reset();
+            submitBtn.disabled = false;
+            btnText.textContent = 'Sign In';
+            if (btnIcon) btnIcon.textContent = 'arrow_forward';
+            App.refreshView('explore');
+            App.refreshView('profile');
+            App.navigate(App.state.previousView || 'explore');
+          } else {
+            window.location.href = 'index.html';
+          }
         }, 350);
       }, 500);
     });
@@ -198,11 +225,22 @@
 
       setTimeout(() => {
         saveUsers(users);
-        saveSession({ name, email, role });
+        const sessionUser = { name, email, role };
+        saveSession(sessionUser);
+        if (App) App.state.user = sessionUser;
         btnText.textContent = 'Welcome to MakanPintar!';
 
         setTimeout(() => {
-          window.location.href = 'index.html';
+          if (App) {
+            form.reset();
+            submitBtn.disabled = false;
+            btnText.textContent = 'Create Account';
+            App.refreshView('explore');
+            App.refreshView('profile');
+            App.navigate('explore');
+          } else {
+            window.location.href = 'index.html';
+          }
         }, 400);
       }, 500);
     });
@@ -276,13 +314,21 @@
         if (btnIcon) btnIcon.textContent = 'check_circle';
         showToast('Password updated! Please sign in.');
         setTimeout(() => {
-          window.location.href = 'signin.html';
+          if (App) {
+            form.reset();
+            submitBtn.disabled = false;
+            btnText.textContent = 'Reset Password';
+            if (btnIcon) btnIcon.textContent = 'arrow_forward';
+            App.navigate('signin');
+          } else {
+            window.location.href = 'signin.html';
+          }
         }, 650);
       }, 450);
     });
   }
 
-  bindPasswordToggles();
+  if (!App) bindPasswordToggles();
   initSignIn();
   initSignUp();
   initResetPassword();

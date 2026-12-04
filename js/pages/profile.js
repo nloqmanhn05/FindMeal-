@@ -137,12 +137,13 @@
     if (state.user) {
       state.user = null;
       saveJson('mp_user', null);
+      renderProfile();
       showToast('Logged out');
       setTimeout(() => {
-        window.location.href = 'signin.html';
+        navigate('signin');
       }, 350);
     } else {
-      window.location.href = 'signin.html';
+      navigate('signin');
     }
   });
 

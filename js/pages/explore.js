@@ -126,7 +126,7 @@
 
   function openProfileSheet() {
     if (!state.user) {
-      window.location.href = 'signin.html';
+      navigate('signin');
       return;
     }
     const modal = document.getElementById('sheet-modal');
@@ -234,6 +234,7 @@
     240
   );
   App.register('explore', () => {
+    updateProfileDot();
     renderPromo();
     renderExploreMeals();
   });
