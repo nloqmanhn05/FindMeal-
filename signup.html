@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sign Up — MakanPintar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
 </head>
+
 <body>
   <div class="app-shell auth-mode">
     <section class="view auth-view active" aria-label="Sign Up">
@@ -38,15 +43,8 @@
                 <label for="signup-name">Full Name</label>
                 <div class="input-pill">
                   <span class="material-symbols-outlined lead-icon muted">person</span>
-                  <input
-                    type="text"
-                    id="signup-name"
-                    name="name"
-                    autocomplete="name"
-                    enterkeyhint="next"
-                    placeholder="Aiman Hakim"
-                    required
-                  >
+                  <input type="text" id="signup-name" name="name" autocomplete="name" enterkeyhint="next"
+                    placeholder="Aiman Hakim" required>
                 </div>
               </div>
 
@@ -54,16 +52,8 @@
                 <label for="signup-email">University Email</label>
                 <div class="input-pill">
                   <span class="material-symbols-outlined lead-icon muted">mail</span>
-                  <input
-                    type="email"
-                    id="signup-email"
-                    name="email"
-                    autocomplete="username"
-                    spellcheck="false"
-                    enterkeyhint="next"
-                    placeholder="student@university.edu.my"
-                    required
-                  >
+                  <input type="email" id="signup-email" name="email" autocomplete="username" spellcheck="false"
+                    enterkeyhint="next" placeholder="student@university.edu.my" required>
                 </div>
               </div>
 
@@ -75,7 +65,8 @@
                     <option value="Student" selected>Student</option>
                     <option value="Vendor">Vendor</option>
                   </select>
-                  <span class="material-symbols-outlined" style="color:var(--outline);pointer-events:none;">expand_more</span>
+                  <span class="material-symbols-outlined"
+                    style="color:var(--outline);pointer-events:none;">expand_more</span>
                 </div>
               </div>
 
@@ -83,22 +74,10 @@
                 <label for="signup-password">Password</label>
                 <div class="input-pill">
                   <span class="material-symbols-outlined lead-icon muted">lock</span>
-                  <input
-                    type="password"
-                    id="signup-password"
-                    name="password"
-                    autocomplete="new-password"
-                    enterkeyhint="next"
-                    placeholder="Create a password"
-                    minlength="6"
-                    required
-                  >
-                  <button
-                    type="button"
-                    class="eye-btn"
-                    data-toggle-pass="signup-password"
-                    aria-label="Toggle password visibility"
-                  >
+                  <input type="password" id="signup-password" name="password" autocomplete="new-password"
+                    enterkeyhint="next" placeholder="Create a password" minlength="6" required>
+                  <button type="button" class="eye-btn" data-toggle-pass="signup-password"
+                    aria-label="Toggle password visibility">
                     <span class="material-symbols-outlined">visibility_off</span>
                   </button>
                 </div>
@@ -108,22 +87,10 @@
                 <label for="signup-confirm">Confirm Password</label>
                 <div class="input-pill">
                   <span class="material-symbols-outlined lead-icon muted">lock</span>
-                  <input
-                    type="password"
-                    id="signup-confirm"
-                    name="confirm_password"
-                    autocomplete="new-password"
-                    enterkeyhint="done"
-                    placeholder="Confirm your password"
-                    minlength="6"
-                    required
-                  >
-                  <button
-                    type="button"
-                    class="eye-btn"
-                    data-toggle-pass="signup-confirm"
-                    aria-label="Toggle confirm password visibility"
-                  >
+                  <input type="password" id="signup-confirm" name="confirm_password" autocomplete="new-password"
+                    enterkeyhint="done" placeholder="Confirm your password" minlength="6" required>
+                  <button type="button" class="eye-btn" data-toggle-pass="signup-confirm"
+                    aria-label="Toggle confirm password visibility">
                     <span class="material-symbols-outlined">visibility_off</span>
                   </button>
                 </div>
@@ -151,4 +118,5 @@
 
   <script src="auth.js"></script>
 </body>
+
 </html>

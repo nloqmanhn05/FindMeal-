@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="swap.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -53,6 +54,29 @@
           </div>
         </div>
 
+        <!-- Filter & View Mode Toolbar -->
+        <div class="swap-toolbar">
+          <button type="button" class="swap-filter-btn" id="btn-swap-filter" aria-expanded="false" aria-controls="swap-filter-drawer" aria-label="Toggle sort filter">
+            <span class="material-symbols-outlined">tune</span>
+            <span id="swap-filter-label">Filter: Best Value</span>
+          </button>
+
+          <div class="swap-view-toggle" role="group" aria-label="Layout view">
+            <button type="button" class="swap-view-btn active" data-swap-layout="list" aria-label="List view" title="List view">
+              <span class="material-symbols-outlined">view_agenda</span>
+            </button>
+            <button type="button" class="swap-view-btn" data-swap-layout="grid" aria-label="Grid view" title="Grid view">
+              <span class="material-symbols-outlined">grid_view</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="swap-filter-drawer" id="swap-filter-drawer" hidden>
+          <button type="button" class="swap-drawer-pill active" data-swap-sort="best">Best Value</button>
+          <button type="button" class="swap-drawer-pill" data-swap-sort="price">Cheapest</button>
+          <button type="button" class="swap-drawer-pill" data-swap-sort="distance">Nearest</button>
+        </div>
+
         <!-- Best Deal / Savings Summary -->
         <div class="swap-savings-banner" id="swap-savings-banner">
           <div>
@@ -92,5 +116,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="swap.js"></script>
 </body>
 </html>

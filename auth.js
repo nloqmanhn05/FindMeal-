@@ -89,20 +89,17 @@
 
     document.getElementById('btn-campus-id').addEventListener('click', () => {
       clearErrors(errBox, [emailInput, passInput]);
-      emailInput.value = 'amir.hakim@student.um.edu.my';
+      emailInput.value = 'amir.hakim@student.upnm.edu.my';
       passInput.value = 'campus123';
       roleSelect.value = 'Student';
       showToast('Campus ID filled — tap Sign In to continue');
       emailInput.focus();
     });
 
-    document.getElementById('btn-forgot-password').addEventListener('click', () => {
-      const email = emailInput.value.trim();
-      showToast(
-        email
-          ? 'Password reset link sent to ' + email
-          : 'Enter your university email first to reset password'
-      );
+    document.getElementById('btn-forgot-password')?.addEventListener('click', (e) => {
+      if (e.currentTarget.tagName === 'BUTTON') {
+        window.location.href = 'reset-password.html';
+      }
     });
 
     form.addEventListener('submit', (e) => {
@@ -211,7 +208,82 @@
     });
   }
 
+  function initResetPassword() {
+    const form = document.getElementById('reset-form');
+    if (!form) return;
+
+    const currentInput = document.getElementById('reset-current');
+    const newInput = document.getElementById('reset-new');
+    const confirmInput = document.getElementById('reset-confirm');
+    const errBox = document.getElementById('reset-error');
+    const submitBtn = document.getElementById('btn-reset-submit');
+    const btnText = document.getElementById('reset-btn-text');
+    const btnIcon = submitBtn.querySelector('.material-symbols-outlined');
+
+    [currentInput, newInput, confirmInput].forEach((el) => {
+      el.addEventListener('input', () =>
+        clearErrors(errBox, [currentInput, newInput, confirmInput])
+      );
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors(errBox, [currentInput, newInput, confirmInput]);
+
+      const currentPass = currentInput.value;
+      const newPass = newInput.value;
+      const confirmPass = confirmInput.value;
+
+      if (!currentPass) {
+        showError(errBox, 'Please enter your current password.', currentInput);
+        return;
+      }
+
+      if (newPass.length < 8) {
+        showError(errBox, 'Password must be at least 8 characters.', newInput);
+        return;
+      }
+
+      if (newPass !== confirmPass) {
+        showError(errBox, 'Passwords do not match. Please try again.', confirmInput);
+        return;
+      }
+
+      let sessionUser = null;
+      try {
+        sessionUser = JSON.parse(localStorage.getItem(STORAGE_SESSION) || 'null');
+      } catch {}
+
+      const users = loadUsers();
+      if (sessionUser && sessionUser.email) {
+        const idx = users.findIndex((u) => u.email === sessionUser.email.toLowerCase());
+        if (idx !== -1) {
+          if (users[idx].password && users[idx].password !== currentPass) {
+            showError(errBox, 'Current password is incorrect.', currentInput);
+            return;
+          }
+          users[idx].password = newPass;
+          saveUsers(users);
+        }
+      }
+
+      submitBtn.disabled = true;
+      btnText.textContent = 'Updating...';
+      if (btnIcon) btnIcon.textContent = 'hourglass_top';
+
+      setTimeout(() => {
+        btnText.textContent = 'Password updated!';
+        if (btnIcon) btnIcon.textContent = 'check_circle';
+        showToast('Password updated! Please sign in.');
+        setTimeout(() => {
+          window.location.href = 'signin.html';
+        }, 650);
+      }, 450);
+    });
+  }
+
   bindPasswordToggles();
   initSignIn();
   initSignUp();
+  initResetPassword();
 })();
